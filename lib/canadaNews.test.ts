@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import {
+  CANADA_NEWS_FETCH_SNAPSHOT,
+  CANADA_NEWS_SOURCES,
+  CANADA_NEWS_UPDATED_AT,
+  combineBannerItems,
+  getDefaultCanadaNews,
+  toNewsBannerItem,
+} from './canadaNews.ts';
+
+const en = getDefaultCanadaNews('en');
+const tr = getDefaultCanadaNews('tr');
+
+assert.equal(en.length, 3, 'English fallbacks should include three headlines');
+assert.equal(tr.length, 3, 'Turkish fallbacks should include three headlines');
+
+assert.equal(CANADA_NEWS_UPDATED_AT, '2026-12-04T16:00:00Z');
+assert.ok(CANADA_NEWS_UPDATED_AT.startsWith('2026-12-04'));
+assert.notEqual(CANADA_NEWS_UPDATED_AT, '2026-12-04T15:00:00Z');
+assert.notEqual(CANADA_NEWS_UPDATED_AT, '2026-12-04T17:00:00Z');
+assert.notEqual(CANADA_NEWS_UPDATED_AT, '2026-12-04T01:00:00Z');
+assert.notEqual(CANADA_NEWS_UPDATED_AT, '2026-12-03T16:00:00Z');
+
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.hour, '16:00 UTC');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.date, '2026-12-04');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.fta.status, 'In negotiations');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.fta.bytes, 25990);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.pmo.lastModified, 'Fri, 04 Dec 2026 07:11:40 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.pmo.http2GetBytes, 50754);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.pmo.wgetBytes, 50764);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.latestDraw, 456);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.rounds, 457);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.invitations, 600);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.crs, 547);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.bytes, 747001);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.lastModified, 'Thu, 26 Nov 2026 14:25:56 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryChanges.wgetBytes, 36161);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryChanges.canadaCaCurlHttp2, 'INTERNAL_ERROR');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryRounds.wgetBytes, 142199);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.wgetBytes, 40677);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.permanentResidents, 380000);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.temporaryResidents, 370000);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levelsSupplementary.wgetBytes, 52077);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.workerRetention.wgetBytes, 33224);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.workerRetention.dateModified, '2026-11-12');
+
+assert.ok(en.some((item) => item.content.includes('16:00 UTC')));
+assert.ok(tr.some((item) => item.content.includes('16:00 UTC')));
+assert.ok(!en.some((item) => item.content.includes('15:00 UTC')));
+assert.ok(!tr.some((item) => item.content.includes('15:00 UTC')));
+assert.ok(!en.some((item) => item.content.includes('17:00 UTC')));
+assert.ok(!tr.some((item) => item.content.includes('17:00 UTC')));
+assert.ok(!en.some((item) => item.content.includes('01:00 UTC')));
+
+const officialHost = /(canada\.ca|international\.gc\.ca)$/i;
+for (const item of [...en, ...tr]) {
+  assert.ok(item.title.trim().length > 8, `title too short: ${item.title}`);
+  assert.ok(item.desc.trim().length > 0 && item.desc.length <= 100, `desc out of range: ${item.desc}`);
+  assert.ok(item.content.includes('2026'), `content should stay current: ${item.title}`);
+  assert.ok(item.link.startsWith('https://'), `link should be https: ${item.link}`);
+  const host = new URL(item.link).hostname.replace(/^www\./, '');
+  assert.match(host, officialHost, `link should be an official Canada host: ${item.link}`);
+  assert.ok(item.url.startsWith('https://'), `image url missing for ${item.title}`);
+}
+
+assert.notEqual(en[0].title, tr[0].title, 'English and Turkish titles should differ');
+assert.match(en.map((item) => item.title).join(' '), /FTA|Express Entry|380,000/);
+assert.match(tr.map((item) => item.title).join(' '), /STA|Express Entry|380\.000/);
+
+assert.ok(en.some((item) => item.content.includes('#456') && item.content.includes('547')));
+assert.ok(tr.some((item) => item.content.includes('#456') && item.content.includes('547')));
+assert.ok(en.some((item) => item.title.includes('#456')));
+assert.ok(!en.some((item) => item.title.includes('#455')));
+assert.ok(!en.some((item) => /paused after/i.test(item.title)));
+assert.ok(!en.some((item) => item.content.includes('remain paused')));
+assert.ok(en.some((item) => item.content.includes('370,000')));
+assert.ok(en.some((item) => item.content.includes('100,000') && item.content.includes('95,000')));
+assert.ok(en.some((item) => item.content.includes('November 30') && item.content.includes('December 4')));
+assert.ok(tr.some((item) => item.content.includes('30 Kasım') && item.content.includes('4 Aralık')));
+assert.ok(en.some((item) => item.content.includes('in negotiations')));
+assert.ok(en.some((item) => item.content.includes('25990')));
+assert.ok(en.some((item) => item.content.includes('50754')));
+assert.ok(en.some((item) => item.content.includes('50764')));
+assert.ok(en.some((item) => item.content.includes('747001')));
+assert.ok(en.some((item) => item.content.includes('457 rounds')));
+assert.ok(en.some((item) => item.content.includes('36161')));
+assert.ok(en.some((item) => item.content.includes('142199')));
+assert.ok(en.some((item) => item.content.includes('40677')));
+assert.ok(en.some((item) => item.content.includes('52077')));
+assert.ok(en.some((item) => item.content.includes('33224')));
+assert.ok(en.some((item) => item.content.includes('07:11:40 GMT')));
+assert.ok(en.some((item) => item.content.includes('13:17:46 GMT')));
+assert.ok(en.some((item) => item.content.includes('16:04:52 GMT')));
+assert.ok(en.some((item) => item.content.includes('13:15:47 GMT')));
+assert.ok(en.some((item) => item.content.includes('15:34:47 GMT')));
+assert.ok(en.some((item) => item.content.includes('13:04:31 GMT')));
+assert.ok(en.some((item) => item.content.includes('14:25:56 GMT')));
+assert.ok(en.some((item) => item.content.includes('2026-11-12')));
+assert.ok(en.some((item) => item.content.includes('INTERNAL_ERROR')));
+assert.ok(en.some((item) => item.content.includes('wget HTTP/1.1 GET succeeded')));
+assert.ok(!en.some((item) => item.content.includes('15:48:41 GMT')));
+assert.ok(!en.some((item) => item.content.includes('01:00 UTC')));
+
+assert.equal(
+  CANADA_NEWS_SOURCES.fta,
+  'https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/turkiye/fta-ale/info.aspx?lang=eng',
+);
+assert.ok(CANADA_NEWS_SOURCES.expressEntryJson.includes('ee_rounds_123_en.json'));
+
+const mapped = toNewsBannerItem(en[0]);
+assert.equal(mapped.type, 'news');
+assert.equal(mapped.mediaType, 'image');
+assert.equal(mapped.title, en[0].title);
+
+const ads = [{ id: 'ad-1', title: 'Sponsor', type: 'image' }];
+const withNews = combineBannerItems(ads, en, true);
+assert.equal(withNews.length, 4);
+assert.equal(withNews[0].type, 'news');
+assert.equal(withNews[3].type, 'ad');
+
+const adsOnly = combineBannerItems(ads, en, false);
+assert.equal(adsOnly.length, 1);
+assert.equal(adsOnly[0].type, 'ad');
+
+const duplicateTitle = combineBannerItems(
+  [{ id: 'n1', title: en[0].title, type: 'news' }],
+  en,
+  true,
+);
+assert.equal(duplicateTitle.filter((item) => item.title === en[0].title).length, 1);
+
+console.log('canadaNews tests passed for', CANADA_NEWS_UPDATED_AT);

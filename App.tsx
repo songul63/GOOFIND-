@@ -307,6 +307,12 @@ import {
 } from 'firebase/auth';
 import { INITIAL_BUSINESSES, INITIAL_NOTIFICATIONS, INITIAL_EVENTS, INITIAL_BANNERS, INITIAL_CHAT_MESSAGES, INITIAL_COMMUNITIES, INITIAL_FLYERS, INITIAL_PLACES, hydrateCommunity, mergeCommunitiesWithSeed } from './constants';
 import { getLatestCanadaTurkishNews, summarizeWebsiteInfo, translatePlaceFields } from './geminiService';
+import {
+  bannerImageForCategory,
+  combineBannerItems,
+  fetchBannerNewsFeed,
+  localizeBannerNews,
+} from './lib/bannerNews';
 
 // --- Reusable Components ---
 const StarRating = ({ rating, size = 12 }: { rating: number; size?: number }) => {
@@ -3706,12 +3712,20 @@ const App: React.FC = () => {
       setIsNewsLoading(true);
       const defaultNews = DEFAULT_CANADA_NEWS;
       try {
+        const curated = await fetchBannerNewsFeed();
+        const localized = curated?.items?.length
+          ? localizeBannerNews(curated.items, lang)
+          : [];
+        if (localized.length > 0) {
+          setCommunityNews(localized);
+        }
+
         const cacheKey = `canada_news_${lang}`;
         const cached = localStorage.getItem(cacheKey);
         if (cached) {
           const { timestamp, data } = JSON.parse(cached);
           if (Date.now() - timestamp < 4 * 60 * 60 * 1000) { // 4 hours cache
-            setCommunityNews(data);
+            if (localized.length === 0) setCommunityNews(data);
             setIsNewsLoading(false);
             return;
           }
@@ -3721,19 +3735,22 @@ const App: React.FC = () => {
         if (news && news.length > 0) {
           const formattedNews = news.map((n: any, i: number) => ({
             ...n,
-            id: `news-${Date.now()}-${i}`
+            id: `news-${Date.now()}-${i}`,
+            url: n.url || bannerImageForCategory(n.category || ''),
           }));
-          setCommunityNews(formattedNews);
+          if (localized.length === 0) {
+            setCommunityNews(formattedNews);
+          }
           localStorage.setItem(cacheKey, JSON.stringify({
             timestamp: Date.now(),
             data: formattedNews
           }));
-        } else {
+        } else if (localized.length === 0) {
           setCommunityNews(defaultNews);
         }
       } catch (e) {
         console.error("Failed to fetch live news:", e);
-        setCommunityNews(defaultNews);
+        setCommunityNews(prev => (prev.length ? prev : defaultNews));
       } finally {
         setIsNewsLoading(false);
       }
@@ -3831,12 +3848,10 @@ const App: React.FC = () => {
 
   const activeBanners = useMemo(() => banners.filter(b => b.active), [banners]);
   
-  const combinedBannerItems = useMemo(() => {
-    return activeBanners.map(b => {
-      const finalType = (b.type === 'news') ? 'news' : 'ad';
-      return { ...b, type: finalType };
-    });
-  }, [activeBanners]);
+  const combinedBannerItems = useMemo(
+    () => combineBannerItems(activeBanners as Array<Record<string, any>>, communityNews, includeLiveNews),
+    [activeBanners, communityNews, includeLiveNews],
+  );
 
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
 
@@ -5026,19 +5041,7 @@ const App: React.FC = () => {
     }
   };
 
-  const getUnsplashImageForCategory = (category: string) => {
-    const cat = (category || '').toLowerCase();
-    if (cat.includes('immig') || cat.includes('göç')) {
-      return 'https://images.unsplash.com/photo-1544013589-444e26c6d044?auto=format&fit=crop&w=1200&q=80'; // dynamic elegant landscape
-    }
-    if (cat.includes('econ') || cat.includes('fin') || cat.includes('ekon') || cat.includes('para') || cat.includes('is')) {
-      return 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80'; // business/finance
-    }
-    if (cat.includes('comm') || cat.includes('topluluk') || cat.includes('cult') || cat.includes('kült')) {
-      return 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80'; // community/people
-    }
-    return 'https://images.unsplash.com/photo-1503424886307-b090341d25d1?auto=format&fit=crop&w=1200&q=80'; // default toronto architecture
-  };
+  const getUnsplashImageForCategory = (category: string) => bannerImageForCategory(category);
 
   const handleFetchSuggestedNews = async () => {
     setIsFetchingSuggestedNews(true);
@@ -8231,6 +8234,21 @@ const App: React.FC = () => {
                         </div>
                         
                         <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleIncludeLiveNews(includeLiveNews)}
+                            className={`text-[13px] font-black uppercase px-3 py-2 rounded-xl tracking-widest flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
+                              includeLiveNews
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                : 'bg-slate-100 text-slate-500 border border-slate-200'
+                            }`}
+                            title={lang === 'en' ? 'Show live Canada news in homepage banners' : 'Ana sayfa bannerlarında gündem haberlerini göster'}
+                          >
+                            <Newspaper size={14} strokeWidth={2.5} />
+                            {lang === 'en'
+                              ? (includeLiveNews ? 'Live news on' : 'Live news off')
+                              : (includeLiveNews ? 'Gündem açık' : 'Gündem kapalı')}
+                          </button>
                           <button 
                             type="button"
                             onClick={() => {

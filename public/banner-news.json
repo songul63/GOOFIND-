@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-11T06:01:00.000Z",
+  "items": [
+    {
+      "id": "cec-draw-2026-12-09",
+      "category": "Immigration",
+      "link": "https://www.cicnews.com/2026/12/ircc-invites-6000-canadian-experience-class-candidates-to-apply-for-permanent-residence-1283291.html",
+      "imageUrl": "https://images.unsplash.com/photo-1544013589-444e26c6d044?auto=format&fit=crop&w=1200&q=80",
+      "titleEn": "IRCC invites 6,000 CEC candidates",
+      "titleTr": "IRCC, 6.000 CEC adayına davetiye gönderdi",
+      "descEn": "Dec 9 Express Entry draw: CRS cutoff 550.",
+      "descTr": "9 Aralık Express Entry çekilişi: CRS barajı 550.",
+      "contentEn": "On December 9, 2026, Immigration, Refugees and Citizenship Canada issued 6,000 invitations to apply in a Canadian Experience Class Express Entry draw. Candidates needed a minimum CRS score of 550 and an Express Entry profile created before 7:58:29 a.m. UTC on November 30, 2026. CEC applicants already in Canada may qualify for a bridging open work permit after submitting a permanent residence application.",
+      "contentTr": "9 Aralık 2026'da Kanada Göçmenlik, Mülteci ve Vatandaşlık Bakanlığı (IRCC), Canadian Experience Class Express Entry çekilişinde 6.000 davetiye yayımladı. Adayların en az 550 CRS puanına sahip olması ve 30 Kasım 2026 07:58:29 UTC öncesinde profil oluşturmuş olması gerekiyordu. Kanada'da bulunan CEC adayları, kalıcı oturum başvurusundan sonra bridging açık çalışma iznine hak kazanabilir."
+    },
+    {
+      "id": "turkish-holiday-market-2026-12-12",
+      "category": "Community",
+      "link": "https://www.turkishfederation.ca/en/etkinlikler",
+      "imageUrl": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80",
+      "titleEn": "Turkish Holiday Market this Saturday",
+      "titleTr": "Cumartesi: Kanada Türk Yılbaşı Pazarı",
+      "descEn": "Dec 12, 1–7 PM at the Canadian Turkish Cultural Centre, North York.",
+      "descTr": "12 Aralık, 13:00–19:00, Kanada Türk Kültür Merkezi, North York.",
+      "contentEn": "The Federation of Canadian Turkish Associations is hosting a public holiday market on Saturday, December 12, 2026, from 1:00 p.m. to 7:00 p.m. at the Canadian Turkish Cultural Centre, 1170 Sheppard Ave W, Unit 15, North York. Local makers and small businesses will offer handmade goods, jewelry, gifts, and home décor. Admission is open to the public.",
+      "contentTr": "Kanada Türk Dernekleri Federasyonu, 12 Aralık 2026 Cumartesi günü 13:00–19:00 saatleri arasında North York'taki Kanada Türk Kültür Merkezi'nde (1170 Sheppard Ave W, Unit 15) herkese açık bir yılbaşı pazarı düzenliyor. Yerel üreticiler ve küçük işletmeler el yapımı ürünler, takı, hediyelik ve ev dekorasyonu sunacak. Giriş ücretsizdir."
+    },
+    {
+      "id": "valdez-turkish-community-2026-12-06",
+      "category": "Community",
+      "link": "https://turkville.ca/en/news/canadian-minister-rechie-valdez-in-a-letter-sent-to-turkville-s-event-praised-the-entrepreneurship-and-contribution-to-society-of-the-turkish-community-in-canada",
+      "imageUrl": "https://images.unsplash.com/photo-1503424886307-b090341d25d1?auto=format&fit=crop&w=1200&q=80",
+      "titleEn": "Minister Valdez praises Turkish entrepreneurs",
+      "titleTr": "Bakan Valdez Türk girişimcileri övdü",
+      "descEn": "A letter to TURKVILLE’s Canada 2030 event highlighted community contributions.",
+      "descTr": "TURKVILLE’in Canada 2030 etkinliğine gönderilen mektupta toplumun katkıları vurgulandı.",
+      "contentEn": "Canada’s Minister of Women and Gender Equality and Minister of State for Small Business and Tourism, Rechie Valdez, sent a letter to TURKVILLE’s Canada 2030 event on December 6 in Toronto. She praised the entrepreneurship of the Turkish community in Canada and said newcomers make the country stronger. Oakville West MP Şima Açan joined the panel, moderated by journalist İrep Çakır.",
+      "contentTr": "Kadın ve Toplumsal Cinsiyet Eşitliği Bakanı ve Küçük İşletme ve Turizm'den Sorumlu Devlet Bakanı Rechie Valdez, 6 Aralık'ta Toronto'da düzenlenen TURKVILLE Canada 2030 etkinliğine bir mektup gönderdi. Bakan, Kanada'daki Türk toplumunun girişimciliğini övdü ve yeni gelenlerin ülkeyi güçlendirdiğini yazdı. Panele Oakville West milletvekili Şima Açan katıldı; oturumu gazeteci İrep Çakır yönetti."
+    }
+  ]
+}

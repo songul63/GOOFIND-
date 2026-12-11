@@ -64,6 +64,15 @@
             "value": "no-cache"
           }
         ]
+      },
+      {
+        "source": "/banner-news.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
       }
     ]
   }

@@ -17,16 +17,16 @@ const trText = tr.map((item) => item.content).join('\n');
 assert.equal(en.length, 3, 'English fallbacks should include three headlines');
 assert.equal(tr.length, 3, 'Turkish fallbacks should include three headlines');
 
-assert.equal(CANADA_NEWS_UPDATED_AT, '2027-01-01T04:00:00Z');
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.hour, '04:00 UTC');
+assert.equal(CANADA_NEWS_UPDATED_AT, '2027-01-01T05:00:00Z');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.hour, '05:00 UTC');
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.date, '2027-01-01');
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.fetchedAt, CANADA_NEWS_UPDATED_AT);
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.method, 'urllib');
 assert.ok(CANADA_NEWS_UPDATED_AT.startsWith('2027-01-01'));
+assert.notEqual(CANADA_NEWS_UPDATED_AT, '2027-01-01T04:00:00Z');
 assert.notEqual(CANADA_NEWS_UPDATED_AT, '2027-01-01T03:00:00Z');
-assert.notEqual(CANADA_NEWS_UPDATED_AT, '2027-01-01T02:00:00Z');
+assert.notEqual(CANADA_NEWS_FETCH_SNAPSHOT.hour, '04:00 UTC');
 assert.notEqual(CANADA_NEWS_FETCH_SNAPSHOT.hour, '03:00 UTC');
-assert.notEqual(CANADA_NEWS_FETCH_SNAPSHOT.hour, '02:00 UTC');
 assert.notEqual(CANADA_NEWS_FETCH_SNAPSHOT.date, '2026-12-31');
 
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.fta.status, 'In negotiations');
@@ -51,19 +51,19 @@ assert.equal(
   'December 17, 2026 at 11:58:56 UTC',
 );
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryJson.previousDraw, 460);
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryChanges.lastModified, 'Fri, 01 Jan 2027 00:49:42 GMT');
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryChanges.bytes, 36092);
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryRounds.lastModified, 'Fri, 01 Jan 2027 04:03:43 GMT');
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryRounds.bytes, 142158);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryChanges.lastModified, 'Fri, 01 Jan 2027 04:28:35 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryChanges.bytes, 36091);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryRounds.lastModified, 'Fri, 01 Jan 2027 05:00:36 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.expressEntryRounds.bytes, 142157);
 
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.permanentResidents, 380000);
 assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.temporaryResidents, 370000);
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.lastModified, 'Fri, 01 Jan 2027 01:03:31 GMT');
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.bytes, 40558);
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levelsSupplementary.lastModified, 'Fri, 01 Jan 2027 01:05:53 GMT');
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levelsSupplementary.bytes, 52012);
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.workerRetention.lastModified, 'Fri, 01 Jan 2027 00:05:39 GMT');
-assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.workerRetention.bytes, 33186);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.lastModified, 'Fri, 01 Jan 2027 01:13:44 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levels.bytes, 40557);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levelsSupplementary.lastModified, 'Fri, 01 Jan 2027 04:08:28 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.levelsSupplementary.bytes, 52015);
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.workerRetention.lastModified, 'Fri, 01 Jan 2027 04:04:05 GMT');
+assert.equal(CANADA_NEWS_FETCH_SNAPSHOT.workerRetention.bytes, 33188);
 
 assert.equal(en[0].title, 'Canada–Türkiye FTA round 1 held in Ankara');
 assert.equal(tr[0].title, 'Kanada–Türkiye STA 1. turu Ankara’da yapıldı');
@@ -79,10 +79,10 @@ assert.ok(enText.includes('500 invitations'));
 assert.ok(enText.includes('CRS 518'));
 assert.ok(enText.includes('380,000'));
 assert.ok(enText.includes('370,000'));
-assert.ok(enText.includes('04:00 UTC'));
+assert.ok(enText.includes('05:00 UTC'));
 assert.ok(enText.includes('January 1, 2027'));
+assert.ok(!enText.includes('04:00 UTC'));
 assert.ok(!enText.includes('03:00 UTC'));
-assert.ok(!enText.includes('02:00 UTC'));
 assert.ok(!enText.includes('December 31, 2026,'));
 assert.ok(!enText.includes('HTTP/2'));
 assert.ok(!enText.includes('wget'));
@@ -96,18 +96,18 @@ assert.ok(trText.includes('4,3 milyar'));
 assert.ok(trText.includes('#461'));
 assert.ok(trText.includes('380.000'));
 assert.ok(trText.includes('370.000'));
-assert.ok(trText.includes('1 Ocak 2027 04:00 UTC'));
+assert.ok(trText.includes('1 Ocak 2027 05:00 UTC'));
+assert.ok(!trText.includes('04:00 UTC'));
 assert.ok(!trText.includes('03:00 UTC'));
-assert.ok(!trText.includes('02:00 UTC'));
 assert.ok(!trText.includes('31 Aralık 2026'));
 assert.ok(!trText.includes('HTTP/2'));
 
-assert.ok(tr[0].content.includes('1 Ocak 2027 04:00 UTC'));
+assert.ok(tr[0].content.includes('1 Ocak 2027 05:00 UTC'));
 assert.ok(!tr[0].content.includes('itibarıyla'));
-assert.ok(tr[1].content.includes('1 Ocak 2027 04:00 UTC itibarıyla'));
-assert.ok(tr[2].content.includes('1 Ocak 2027 04:00 UTC itibarıyla'));
-assert.ok(en[1].content.includes('As of 04:00 UTC on January 1, 2027'));
-assert.ok(en[2].content.includes('as of 04:00 UTC on January 1, 2027'));
+assert.ok(tr[1].content.includes('1 Ocak 2027 05:00 UTC itibarıyla'));
+assert.ok(tr[2].content.includes('1 Ocak 2027 05:00 UTC itibarıyla'));
+assert.ok(en[1].content.includes('As of 05:00 UTC on January 1, 2027'));
+assert.ok(en[2].content.includes('as of 05:00 UTC on January 1, 2027'));
 
 assert.equal(en[0].link, CANADA_NEWS_SOURCES.fta);
 assert.equal(en[1].link, CANADA_NEWS_SOURCES.expressEntryChanges);
@@ -168,4 +168,4 @@ const emptySkipped = combineBannerItems(
 );
 assert.ok(emptySkipped.every((item) => item.title.trim()));
 
-console.log('canadaNews 04:00 UTC January 1, 2027 snapshot ok');
+console.log('canadaNews 05:00 UTC January 1, 2027 snapshot ok');

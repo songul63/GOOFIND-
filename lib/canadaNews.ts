@@ -27,7 +27,7 @@ export type BannerCarouselItem = {
 };
 
 /** Snapshot verified against official Canada pages on this hourly run. */
-export const CANADA_NEWS_UPDATED_AT = '2027-01-02T05:00:00Z';
+export const CANADA_NEWS_UPDATED_AT = '2027-01-02T06:00:00Z';
 
 export const CANADA_NEWS_SOURCES = {
   fta: 'https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/turkiye/fta-ale/info.aspx?lang=eng',
@@ -52,22 +52,22 @@ export const CANADA_NEWS_SOURCES = {
  * tests assert these values so the snapshot cannot silently reuse last hour.
  */
 export const CANADA_NEWS_FETCH_SNAPSHOT = {
-  hour: '05:00 UTC',
+  hour: '06:00 UTC',
   date: '2027-01-02',
-  fetchedAt: '2027-01-02T05:00:00Z',
+  fetchedAt: '2027-01-02T06:00:00Z',
   method: 'urllib',
   fta: {
     status: 'In negotiations',
     httpStatus: 200,
     bytes: 25990,
-    elapsedS: 0.324,
+    elapsedS: 0.326,
     dctermsModified: '2026-10-09',
   },
   ftaConsult: {
     status: 'Closed',
     httpStatus: 200,
     bytes: 23144,
-    elapsedS: 0.668,
+    elapsedS: 0.607,
     dctermsModified: '2026-11-13',
     twoWayTradeCadBillion: 4.3,
   },
@@ -75,7 +75,7 @@ export const CANADA_NEWS_FETCH_SNAPSHOT = {
     lastModified: 'Fri, 01 Jan 2027 07:23:49 GMT',
     httpStatus: 200,
     bytes: 51242,
-    elapsedS: 0.153,
+    elapsedS: 2.371,
     dctermsModified: '2026-10-23',
     round1: 'November 30 to December 4, 2026, in Ankara',
   },
@@ -169,9 +169,9 @@ const CURATED_CANADA_NEWS: LocalizedNews[] = [
     },
     content: {
       en:
-        'Canada and Türkiye remain in negotiations on a comprehensive free trade agreement. Official status on the Global Affairs Canada FTA page is still “in negotiations” after the July 7, 2026 launch, public consultations from July 31 to September 14, and a Notice of Intent on September 21. Leaders set the first negotiating round for November 30 to December 4, 2026 in Ankara; that window ended December 4, and no conclusion has been posted. Two-way merchandise trade reached $4.3 billion in 2025. Turkish-Canadian businesses can follow tariff, services, and investment talks on the official FTA page. Verified 05:00 UTC on January 2, 2027.',
+        'Canada and Türkiye remain in negotiations on a comprehensive free trade agreement. Official status on the Global Affairs Canada FTA page is still “in negotiations” after the July 7, 2026 launch, public consultations from July 31 to September 14, and a Notice of Intent on September 21. Leaders set the first negotiating round for November 30 to December 4, 2026 in Ankara; that window ended December 4, and no conclusion has been posted. Two-way merchandise trade reached $4.3 billion in 2025. Turkish-Canadian businesses can follow tariff, services, and investment talks on the official FTA page. Verified 06:00 UTC on January 2, 2027.',
       tr:
-        'Kanada ve Türkiye kapsamlı bir serbest ticaret anlaşmasında müzakerelere devam ediyor. Global Affairs Canada STA sayfasındaki resmî durum, 7 Temmuz 2026’daki başlangıç, 31 Temmuz–14 Eylül kamu istişareleri ve 21 Eylül müzakere niyet bildiriminden sonra hâlâ “müzakereler sürüyor”. Liderler ilk müzakere turunu 30 Kasım–4 Aralık 2026’da Ankara’da yapmayı kararlaştırdı; bu pencere 4 Aralık’ta kapandı ve sonuç açıklanmadı. İki yönlü mal ticareti 2025’te 4,3 milyar dolara ulaştı. Türk-Kanadalı işletmeler gümrük, hizmet ve yatırım başlıklarını resmî STA sayfasından izleyebilir. 2 Ocak 2027 05:00 UTC.',
+        'Kanada ve Türkiye kapsamlı bir serbest ticaret anlaşmasında müzakerelere devam ediyor. Global Affairs Canada STA sayfasındaki resmî durum, 7 Temmuz 2026’daki başlangıç, 31 Temmuz–14 Eylül kamu istişareleri ve 21 Eylül müzakere niyet bildiriminden sonra hâlâ “müzakereler sürüyor”. Liderler ilk müzakere turunu 30 Kasım–4 Aralık 2026’da Ankara’da yapmayı kararlaştırdı; bu pencere 4 Aralık’ta kapandı ve sonuç açıklanmadı. İki yönlü mal ticareti 2025’te 4,3 milyar dolara ulaştı. Türk-Kanadalı işletmeler gümrük, hizmet ve yatırım başlıklarını resmî STA sayfasından izleyebilir. 2 Ocak 2027 06:00 UTC.',
     },
   },
   {
@@ -190,9 +190,9 @@ const CURATED_CANADA_NEWS: LocalizedNews[] = [
     },
     content: {
       en:
-        'IRCC’s official rounds JSON is now headed by #461 on December 17, 2026: Researchers with Canadian Work Experience, 2026-Version 2, 500 invitations, lowest CRS 518, drawDateTime December 17, 2026 at 11:58:56 UTC. Previous last draw #460 on December 16, 2026 still follows: French-Language proficiency 2026-Version 2, 3,000 invitations, lowest CRS 424. Previous last draw #459 on December 14, 2026 still follows: Skilled Military Recruits, 2026-Version 1, 2 invitations, lowest CRS 367. As of 05:00 UTC on January 2, 2027, Express Entry changes dated November 17 still cover researcher eligibility and the Labour Market Integration factor.',
+        'IRCC’s official rounds JSON is now headed by #461 on December 17, 2026: Researchers with Canadian Work Experience, 2026-Version 2, 500 invitations, lowest CRS 518, drawDateTime December 17, 2026 at 11:58:56 UTC. Previous last draw #460 on December 16, 2026 still follows: French-Language proficiency 2026-Version 2, 3,000 invitations, lowest CRS 424. Previous last draw #459 on December 14, 2026 still follows: Skilled Military Recruits, 2026-Version 1, 2 invitations, lowest CRS 367. As of 06:00 UTC on January 2, 2027, Express Entry changes dated November 17 still cover researcher eligibility and the Labour Market Integration factor.',
       tr:
-        'IRCC’nin resmî çekiliş listesinin başında artık 17 Aralık 2026’daki #461 var: Researchers with Canadian Work Experience, 2026-Version 2, 500 davet, en düşük CRS 518, drawDateTime 17 Aralık 2026 11:58:56 UTC. Önceki son çekiliş #460 16 Aralık 2026: French-Language proficiency 2026-Version 2, 3.000 davet, en düşük CRS 424. Önceki son çekiliş #459 14 Aralık 2026: Skilled Military Recruits, 2026-Version 1, 2 davet, en düşük CRS 367. 2 Ocak 2027 05:00 UTC itibarıyla Express Entry değişiklikleri hâlâ araştırmacı yeterliliği ve İşgücü Piyasası Entegrasyonu faktörünü kapsıyor.',
+        'IRCC’nin resmî çekiliş listesinin başında artık 17 Aralık 2026’daki #461 var: Researchers with Canadian Work Experience, 2026-Version 2, 500 davet, en düşük CRS 518, drawDateTime 17 Aralık 2026 11:58:56 UTC. Önceki son çekiliş #460 16 Aralık 2026: French-Language proficiency 2026-Version 2, 3.000 davet, en düşük CRS 424. Önceki son çekiliş #459 14 Aralık 2026: Skilled Military Recruits, 2026-Version 1, 2 davet, en düşük CRS 367. 2 Ocak 2027 06:00 UTC itibarıyla Express Entry değişiklikleri hâlâ araştırmacı yeterliliği ve İşgücü Piyasası Entegrasyonu faktörünü kapsıyor.',
     },
   },
   {
@@ -211,9 +211,9 @@ const CURATED_CANADA_NEWS: LocalizedNews[] = [
     },
     content: {
       en:
-        'IRCC’s 2027–2029 Immigration Levels Plan, confirmed on the November 2026 supplementary tables as of 05:00 UTC on January 2, 2027, keeps permanent-resident admissions at 380,000 a year and new temporary-resident arrivals at 370,000 a year (220,000 workers and 150,000 students). Economic class stays about 64% of PR admissions. A time-limited 2027 measure can transition up to 200,000 people already in Canada (100,000 workers and families plus a 100,000 humanitarian cohort).',
+        'IRCC’s 2027–2029 Immigration Levels Plan, confirmed on the November 2026 supplementary tables as of 06:00 UTC on January 2, 2027, keeps permanent-resident admissions at 380,000 a year and new temporary-resident arrivals at 370,000 a year (220,000 workers and 150,000 students). Economic class stays about 64% of PR admissions. A time-limited 2027 measure can transition up to 200,000 people already in Canada (100,000 workers and families plus a 100,000 humanitarian cohort).',
       tr:
-        'IRCC’nin 2027–2029 Göçmenlik Seviyeleri Planı, 2 Ocak 2027 05:00 UTC itibarıyla Kasım 2026 ek tablolarında teyit edildi. Kalıcı oturum hedefi yılda 380.000, yeni geçici sakin hedefi yılda 370.000 (220.000 işçi ve 150.000 öğrenci) olarak sabit. Ekonomik sınıf kabullerin yaklaşık %64’ü. 2027’de halihazırda Kanada’da bulunan 200.000 kişiye kadar geçiş (100,000 işçi/aile ve 100.000 insani kohort) öngörülüyor.',
+        'IRCC’nin 2027–2029 Göçmenlik Seviyeleri Planı, 2 Ocak 2027 06:00 UTC itibarıyla Kasım 2026 ek tablolarında teyit edildi. Kalıcı oturum hedefi yılda 380.000, yeni geçici sakin hedefi yılda 370.000 (220.000 işçi ve 150.000 öğrenci) olarak sabit. Ekonomik sınıf kabullerin yaklaşık %64’ü. 2027’de halihazırda Kanada’da bulunan 200.000 kişiye kadar geçiş (100,000 işçi/aile ve 100.000 insani kohort) öngörülüyor.',
     },
   },
 ];
